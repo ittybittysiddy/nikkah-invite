@@ -68,7 +68,7 @@ var CONFIG = {
     static:  'preclick.mp3'
   },
   MUSIC_VOLUME:  0.55,
-  STATIC_VOLUME: 0.35,
+  STATIC_VOLUME: 1.0,
   CLICK_VOLUME:  0.9,
 
   /* ── Transitions ── */
@@ -310,29 +310,27 @@ function goToScene(n) {
 }
 
 /* ─── Scene 1 → 2 transition ─── */
+function stopPreclick() {
+  var s = audio.static;
+  if (!s) return;
+  var doStop = function() { s.pause(); s.currentTime = 0; };
+  var p = s.play();
+  if (p && typeof p.then === 'function') { p.then(doStop).catch(doStop); }
+  else { doStop(); }
+}
+
 function onTapTV() {
   initAudio();
-  // Stop static: resolve any pending play() promise first, then pause
   stopStaticFlicker();
-  var s = audio.static;
-  if (s) {
-    var stopStatic = function() { s.pause(); s.currentTime = 0; };
-    var pending = s.play();
-    if (pending && typeof pending.then === 'function') {
-      pending.then(stopStatic).catch(stopStatic);
-    } else {
-      stopStatic();
-    }
-  }
+  stopPreclick();
   playAudio('click');
-
-  setTimeout(function() {
-    goToScene(2);
-  }, 150);
+  setTimeout(function() { goToScene(2); }, 150);
 }
 
 /* ─── Scene 2 ─── */
 function onEnterScene2() {
+  stopPreclick(); // belt-and-suspenders in case onTapTV didn't fire
+
   // CRT turn-on animation
   var reveal = qs('#crt-reveal');
   reveal.classList.remove('reveal-anim');
@@ -374,7 +372,6 @@ function onEnterScene3() {
   (function(delay, targetX, dur) {
     setTimeout(function() {
       applyCam(targetX, dur);
-      setTimeout(swapNikahFrame, dur / 2);
     }, delay);
   })(t, CONFIG.BRIDE_X, CONFIG.PAN_TO_BRIDE);
 
@@ -397,43 +394,41 @@ function onEnterScene3() {
 }
 
 function applyCam(x, durationMs) {
-  // Pan by changing object-position on the active nikah image
-  // x: 0 = left edge of photo, 0.5 = centre, 1 = right edge
-  var pct = (x * 100).toFixed(1) + '% 50%';
-  var imgs = qsa('.nikah-frame');
+  // Pan via transform: scale(1.6) translateX() — works on any aspect ratio image.
+  // x=0 → show left, x=0.5 → centre, x=1 → show right
+  // At scale 1.6 the image is 60% wider than the container;
+  // max translateX to reach each edge = 60% / 2 / 1.6 ≈ 18.75% (pre-scale units)
+  var SCALE = 1.6;
+  var MAX_TX = ((SCALE - 1) / 2 / SCALE) * 100; // ≈ 18.75
+  var targetTx = (0.5 - x) * 2 * MAX_TX;        // +18.75 (left) → 0 → -18.75 (right)
 
+  var imgs = qsa('.nikah-frame');
   imgs.forEach(function(img) {
     if (durationMs && durationMs > 0) {
-      // Animate via JS steps — object-position can't CSS-transition reliably cross-browser
-      var startPct = parseFloat(img.dataset.camX || 50);
-      var endPct   = x * 100;
+      var startTx = parseFloat(img.dataset.camTx !== undefined ? img.dataset.camTx : (0.5 - 0.5) * 2 * MAX_TX);
+      var endTx   = targetTx;
       var startTime = null;
       var dur = durationMs;
-
       function step(ts) {
         if (!startTime) startTime = ts;
         var progress = Math.min((ts - startTime) / dur, 1);
-        // ease-in-out cubic
         var ease = progress < 0.5
           ? 4 * progress * progress * progress
           : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-        var current = startPct + (endPct - startPct) * ease;
-        img.style.objectPosition = current.toFixed(1) + '% 50%';
-        if (isDebug && img.classList.contains('active-frame')) {
-          qs('#dbg-cam-x').textContent = (current / 100).toFixed(2);
-        }
+        var current = startTx + (endTx - startTx) * ease;
+        img.style.transform = 'scale(' + SCALE + ') translateX(' + current.toFixed(2) + '%)';
         if (progress < 1) requestAnimationFrame(step);
-        else img.dataset.camX = endPct;
+        else img.dataset.camTx = endTx;
       }
       requestAnimationFrame(step);
     } else {
-      img.style.objectPosition = pct;
-      img.dataset.camX = (x * 100).toString();
+      img.style.transform = 'scale(' + SCALE + ') translateX(' + targetTx.toFixed(2) + '%)';
+      img.dataset.camTx = targetTx;
     }
   });
 
   state.camX = x;
-  if (isDebug && durationMs === 0) qs('#dbg-cam-x').textContent = x.toFixed(2);
+  if (isDebug) qs('#dbg-cam-x').textContent = x.toFixed(2);
 }
 
 function swapNikahFrame() {
