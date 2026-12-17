@@ -1,13 +1,20 @@
 /* ─── Splash audio-unlock overlay ─── */
 #splash-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 9999;
-  background: linear-gradient(170deg, #1a0810 0%, #3a1020 40%, #1a0810 100%);
+  z-index: 200;
+  /* red on edges → pink in centre */
+  background: radial-gradient(ellipse at center,
+    #e8758a 0%,
+    #c4546a 35%,
+    #8b2035 70%,
+    #5a1020 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   opacity: 1;
   transition: opacity 0.7s ease;
 }
@@ -15,52 +22,14 @@
   opacity: 0;
   pointer-events: none;
 }
-#splash-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  text-align: center;
-  padding: 0 10%;
-}
 #splash-title {
   font-family: var(--font-ur);
-  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
   font-weight: 700;
-  color: var(--ivory);
-  line-height: 1.4;
-  text-shadow: 0 2px 20px rgba(196,84,106,0.6);
-}
-#splash-sub {
-  font-family: var(--font-ur);
-  font-size: clamp(0.95rem, 4vw, 1.15rem);
-  color: rgba(251,244,236,0.65);
-  line-height: 1.6;
-}
-#splash-btn {
-  margin-top: 8px;
-  padding: 0.7em 2em;
-  background: linear-gradient(135deg, #C4546A, #8B2035);
-  color: var(--ivory);
-  border: none;
-  border-radius: 100px;
-  font-family: var(--font-ur);
-  font-size: clamp(0.95rem, 4vw, 1.1rem);
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 22px rgba(180,50,70,0.5);
-  animation: splashBtnPulse 2s ease-in-out infinite;
-  -webkit-tap-highlight-color: transparent;
-}
-@keyframes splashBtnPulse {
-  0%   { box-shadow: 0 4px 22px rgba(180,50,70,0.5); }
-  50%  { box-shadow: 0 4px 32px rgba(196,84,106,0.75); }
-  100% { box-shadow: 0 4px 22px rgba(180,50,70,0.5); }
-}
-#splash-divider {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(to right, transparent, rgba(184,145,58,0.6), transparent);
+  color: var(--gold);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  user-select: none;
+  pointer-events: none;
 }
 
 /* ─── Reset & base ─── */

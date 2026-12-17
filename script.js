@@ -394,19 +394,15 @@ function onEnterScene3() {
 }
 
 function applyCam(x, durationMs) {
-  // Pan via transform: scale(1.6) translateX() — works on any aspect ratio image.
-  // x=0 → show left, x=0.5 → centre, x=1 → show right
-  // At scale 1.6 the image is 60% wider than the container;
-  // max translateX to reach each edge = 60% / 2 / 1.6 ≈ 18.75% (pre-scale units)
-  var SCALE = 1.2;
-  var MAX_TX = ((SCALE - 1) / 2 / SCALE) * 100; // ≈ 18.75
-  var targetTx = (0.5 - x) * 2 * MAX_TX;        // +18.75 (left) → 0 → -18.75 (right)
-
+  // Pan by animating object-position on the nikah images (no scale / zoom).
+  // x: 0 = left edge, 0.5 = centre, 1 = right edge
+  var pct = (x * 100).toFixed(1) + '% 50%';
   var imgs = qsa('.nikah-frame');
+
   imgs.forEach(function(img) {
     if (durationMs && durationMs > 0) {
-      var startTx = parseFloat(img.dataset.camTx !== undefined ? img.dataset.camTx : (0.5 - 0.5) * 2 * MAX_TX);
-      var endTx   = targetTx;
+      var startPct = parseFloat(img.dataset.camX !== undefined ? img.dataset.camX : '50');
+      var endPct   = x * 100;
       var startTime = null;
       var dur = durationMs;
       function step(ts) {
@@ -415,15 +411,15 @@ function applyCam(x, durationMs) {
         var ease = progress < 0.5
           ? 4 * progress * progress * progress
           : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-        var current = startTx + (endTx - startTx) * ease;
-        img.style.transform = 'scale(' + SCALE + ') translateX(' + current.toFixed(2) + '%)';
+        var current = startPct + (endPct - startPct) * ease;
+        img.style.objectPosition = current.toFixed(1) + '% 50%';
         if (progress < 1) requestAnimationFrame(step);
-        else img.dataset.camTx = endTx;
+        else img.dataset.camX = endPct;
       }
       requestAnimationFrame(step);
     } else {
-      img.style.transform = 'scale(' + SCALE + ') translateX(' + targetTx.toFixed(2) + '%)';
-      img.dataset.camTx = targetTx;
+      img.style.objectPosition = pct;
+      img.dataset.camX = (x * 100).toString();
     }
   });
 
@@ -544,11 +540,13 @@ function init() {
     // Blocked (iOS/Safari) — splash handles it
   });
 
-  // Splash overlay: unlocks audio and starts preclick on first gesture
+  // Splash overlay: tap anywhere to unlock audio and start preclick
   var splash = qs('#splash-overlay');
-  var splashBtn = qs('#splash-btn');
+  var splashDismissed = false;
 
   function dismissSplash() {
+    if (splashDismissed) return;
+    splashDismissed = true;
     if (audio.static.paused) {
       audio.static.play().catch(function() {});
     }
@@ -556,17 +554,19 @@ function init() {
     setTimeout(function() { splash.style.display = 'none'; }, 720);
   }
 
-  // If autoplay succeeded, dismiss splash after a beat so user sees it briefly
+  // On Android/desktop autoplay may succeed — auto-dismiss after a brief moment
   audio.static.play().then(function() {
-    setTimeout(dismissSplash, 600);
+    setTimeout(dismissSplash, 500);
   }).catch(function() {
-    // iOS/Safari: needs a real gesture — wire up the button
-    splashBtn.addEventListener('click', dismissSplash, { once: true });
-    splashBtn.addEventListener('touchend', function(e) {
-      e.preventDefault();
-      dismissSplash();
-    }, { once: true, passive: false });
+    // iOS: wait for tap on the splash
   });
+
+  // Always wire tap — covers iOS and also works as a manual dismiss on desktop
+  splash.addEventListener('click', dismissSplash, { once: true });
+  splash.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    dismissSplash();
+  }, { once: true, passive: false });
 
   // Bind hotspots for scene 1
   qs('#hs-tv-body').addEventListener('click', function() {

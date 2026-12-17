@@ -183,6 +183,11 @@
 
     </section>
 
+    <!-- Audio-unlock splash: shown until first user gesture -->
+    <div id="splash-overlay" aria-hidden="true">
+      <p id="splash-title">خوش آمدید</p>
+    </div>
+
   </main><!-- #stage -->
 
   <!-- Debug panel (shown with ?debug=1) -->
@@ -201,16 +206,6 @@
     </div>
     <div id="debug-hs">
       <label><input type="checkbox" id="dbg-hs-toggle" onchange="DEBUG.toggleHotspots(this.checked)"> Show hotspots</label>
-    </div>
-  </div>
-
-  <!-- Audio-unlock splash: shown until first user gesture -->
-  <div id="splash-overlay" aria-hidden="true">
-    <div id="splash-inner">
-      <p id="splash-title">خوش آمدید 🌸</p>
-      <div id="splash-divider"></div>
-      <p id="splash-sub">ایک خاص لمحے کی دعوت</p>
-      <button id="splash-btn">شروع کریں</button>
     </div>
   </div>
 
