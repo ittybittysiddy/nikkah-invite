@@ -566,14 +566,14 @@ function init() {
     goToScene(4);
   });
 
-  // iOS audio unlock — first touch anywhere
-  document.addEventListener('touchstart', function() {
-    if (!state.audioUnlocked) return;
-    // Resume AudioContext if suspended (Safari)
-    if (audio.music && audio.music.context) {
-      try { audio.music.context.resume(); } catch(e) {}
+  // First gesture anywhere → start static (browsers block autoplay until this)
+  function tryStartStatic() {
+    if (audio.static && audio.static.paused && state.currentScene === 1) {
+      audio.static.play().catch(function() {});
     }
-  }, { once: true, passive: true });
+  }
+  document.addEventListener('touchstart', tryStartStatic, { passive: true });
+  document.addEventListener('click', tryStartStatic);
 }
 
 document.addEventListener('DOMContentLoaded', init);
