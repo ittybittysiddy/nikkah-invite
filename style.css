@@ -337,6 +337,7 @@ body.debug-mode .hotspot {
   text-shadow: 0 2px 8px rgba(0,0,0,0.7);
   font-weight: 600;
   line-height: 1.8;
+  word-spacing: 0.4em;
 }
 
 /* Scene 3 bottom button — pink-red */
