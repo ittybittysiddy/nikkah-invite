@@ -44,19 +44,16 @@ var CONFIG = {
   overlaySignText: false,  // show text over sign area in scene 3
 
   /* ── Camera pan positions (0 = left edge, 1 = right edge) ── */
-  GROOM_X:   0.23,
-  CURTAIN_X: 0.49,
-  BRIDE_X:   0.75,
+  GROOM_X:   0.08,
+  BRIDE_X:   0.92,
 
   /* ── Camera timings (ms) ── */
-  PAN_ENTER_DELAY:    600,   // pause before first pan
-  PAN_GROOM_HOLD:    1800,   // hold on groom side
-  PAN_TO_CURTAIN:    2200,   // duration pan to curtain
-  PAN_CURTAIN_HOLD:  1200,   // hold on curtain
-  PAN_TO_BRIDE:      2200,   // duration pan to bride
-  PAN_BRIDE_HOLD:    2000,   // hold on bride
-  PAN_ZOOM_OUT_DUR:  1800,   // duration zoom-out pan back to centre
-  PAN_ZOOM_OUT_HOLD: 1000,   // pause after zoom-out before showing button
+  PAN_ENTER_DELAY:    200,   // pause before first pan
+  PAN_GROOM_HOLD:    800,    // hold on left side (~1s total before moving)
+  PAN_TO_BRIDE:      3200,   // pan all the way left → right
+  PAN_BRIDE_HOLD:    1600,   // hold on right
+  PAN_ZOOM_OUT_DUR:  1800,   // pan back to centre
+  PAN_ZOOM_OUT_HOLD: 800,    // pause before button appears
 
   /* ── Static flicker ── */
   STATIC_INTERVAL: 180,      // ms between static frame swaps
@@ -199,7 +196,7 @@ function applyConfig() {
   // Scene 3 names line
   var s3names = qs('#s3-names');
   if (s3names) {
-    s3names.textContent = CONFIG.brideNameUr + ' و ' + CONFIG.groomNameUr;
+    s3names.textContent = CONFIG.brideNameUr + ' و ' + CONFIG.groomNameUr;
   }
 
   // Apply hotspot positions
@@ -347,6 +344,12 @@ function onEnterScene2() {
     startTvOnFlicker();
   }, 450);
 
+  // Play TV static sound once as the TV warms up
+  var tvStaticOnce = new Audio('static.mp3');
+  tvStaticOnce.volume = CONFIG.STATIC_VOLUME;
+  tvStaticOnce.loop = false;
+  tvStaticOnce.play().catch(function() {});
+
   // Start music after the TV "click"
   setTimeout(function() {
     if (audio.music) {
@@ -363,27 +366,19 @@ function onTapScreen() {
 function onEnterScene3() {
   state.camX = CONFIG.GROOM_X;
   state.panInProgress = true;
-  applyCam(CONFIG.GROOM_X, 0); // instant to start position
+  applyCam(CONFIG.GROOM_X, 0); // instant to left edge
 
-  var t = CONFIG.PAN_ENTER_DELAY;
+  // Hold ~1s on left, then pan straight across to right edge
+  var t = CONFIG.PAN_ENTER_DELAY + CONFIG.PAN_GROOM_HOLD;
 
-  // Hold on groom, then pan to curtain
-  t += CONFIG.PAN_GROOM_HOLD;
-  (function(delay, targetX, dur) {
-    setTimeout(function() { applyCam(targetX, dur); }, delay);
-  })(t, CONFIG.CURTAIN_X, CONFIG.PAN_TO_CURTAIN);
-
-  // After pan to curtain, hold, then pan to bride + swap image
-  t += CONFIG.PAN_TO_CURTAIN + CONFIG.PAN_CURTAIN_HOLD;
   (function(delay, targetX, dur) {
     setTimeout(function() {
       applyCam(targetX, dur);
-      // swap nikah image halfway through pan to bride
       setTimeout(swapNikahFrame, dur / 2);
     }, delay);
   })(t, CONFIG.BRIDE_X, CONFIG.PAN_TO_BRIDE);
 
-  // After bride hold, zoom back to centre
+  // After holding right, pan back to centre
   t += CONFIG.PAN_TO_BRIDE + CONFIG.PAN_BRIDE_HOLD;
   (function(delay, dur) {
     setTimeout(function() { applyCam(0.5, dur); }, delay);
@@ -547,10 +542,11 @@ function init() {
   startStaticFlicker();
 
   // Try to play static sound right away (works on Android/desktop; iOS needs tap)
+  // preclick loops on scene 1 as atmosphere
   audio.static = new Audio(CONFIG.AUDIO.static);
   audio.static.volume = CONFIG.STATIC_VOLUME;
-  audio.static.loop = false;
-  audio.static.play().catch(function() { /* iOS: plays after first tap */ });
+  audio.static.loop = true;
+  audio.static.play().catch(function() { /* iOS: plays after first touch */ });
 
   // Bind hotspots for scene 1
   qs('#hs-tv-body').addEventListener('click', function() {

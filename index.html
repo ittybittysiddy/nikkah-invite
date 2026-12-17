@@ -106,12 +106,13 @@
     <!-- ───────────── SCENE 4: Invitation card ───────────── -->
     <section id="scene-4" class="scene card-scene" aria-label="Wedding invitation card" aria-hidden="true">
 
-      <div id="card-scroll">
+      <!-- bg sits outside the scroll container so it covers the full scene -->
+      <div class="card-bg-wrapper" aria-hidden="true">
+        <img class="card-bg-img" src="card-bg.jpeg" alt="" draggable="false">
+        <div class="card-bg-tint"></div>
+      </div>
 
-        <div class="card-bg-wrapper">
-          <img class="card-bg-img" src="card-bg.jpeg" alt="" aria-hidden="true" draggable="false">
-          <div class="card-bg-tint" aria-hidden="true"></div>
-        </div>
+      <div id="card-scroll">
 
         <div class="card-content" dir="rtl">
 
