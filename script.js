@@ -66,9 +66,9 @@ var CONFIG = {
 
   /* ── Audio ── */
   AUDIO: {
-    music:  'music.mp3',
-    click:  'click.mp3',
-    static: 'static.mp3'
+    music:   'music.mp3',
+    click:   'click.mp3',
+    static:  'preclick.mp3'
   },
   MUSIC_VOLUME:  0.55,
   STATIC_VOLUME: 0.35,
@@ -545,7 +545,7 @@ function init() {
   // Try to play static sound right away (works on Android/desktop; iOS needs tap)
   audio.static = new Audio(CONFIG.AUDIO.static);
   audio.static.volume = CONFIG.STATIC_VOLUME;
-  audio.static.loop = true;
+  audio.static.loop = false;
   audio.static.play().catch(function() { /* iOS: plays after first tap */ });
 
   // Bind hotspots for scene 1
@@ -566,14 +566,12 @@ function init() {
     goToScene(4);
   });
 
-  // First gesture anywhere → start static (browsers block autoplay until this)
-  function tryStartStatic() {
+  // iOS audio unlock on first touch
+  document.addEventListener('touchstart', function() {
     if (audio.static && audio.static.paused && state.currentScene === 1) {
       audio.static.play().catch(function() {});
     }
-  }
-  document.addEventListener('touchstart', tryStartStatic, { passive: true });
-  document.addEventListener('click', tryStartStatic);
+  }, { once: true, passive: true });
 }
 
 document.addEventListener('DOMContentLoaded', init);
