@@ -126,15 +126,17 @@ body.debug-mode .hotspot {
   bottom: 5%;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--gold);
+  color: var(--ivory);
   font-family: var(--font-ur);
   font-size: clamp(0.9rem, 3vw, 1.1rem);
-  opacity: 0.8;
+  opacity: 0.9;
   animation: pulse-hint 1.8s ease-in-out infinite;
   pointer-events: none;
   white-space: nowrap;
   z-index: 5;
-  text-shadow: 0 0 8px rgba(184,145,58,0.5);
+  background: rgba(0,0,0,0.55);
+  border-radius: 100px;
+  padding: 0.4em 1.1em;
 }
 @keyframes pulse-hint {
   0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
@@ -192,11 +194,12 @@ body.debug-mode .hotspot {
 }
 .hint-text {
   font-family: var(--font-ur);
-  font-size: clamp(0.78rem, 3vw, 0.95rem);
-  color: var(--gold);
-  text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+  font-size: clamp(0.85rem, 3.5vw, 1rem);
+  color: var(--ivory);
   white-space: nowrap;
-  opacity: 0.9;
+  background: rgba(0,0,0,0.55);
+  border-radius: 100px;
+  padding: 0.4em 1.1em;
 }
 @keyframes fadein-hint {
   from { opacity: 0; transform: translateX(-50%) translateY(6px); }
@@ -408,14 +411,14 @@ body.debug-mode .hotspot {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.22;
+  opacity: 0.45;
   user-select: none;
   display: block;
 }
 .card-bg-tint {
   position: absolute;
   inset: 0;
-  background: rgba(251,244,236,0.78);
+  background: rgba(251,244,236,0.5);
 }
 
 .card-content {
