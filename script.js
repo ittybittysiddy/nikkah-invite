@@ -544,25 +544,28 @@ function init() {
     // Blocked (iOS/Safari) — splash handles it
   });
 
-  // Splash overlay: first tap anywhere unlocks audio and starts preclick
+  // Splash overlay: unlocks audio and starts preclick on first gesture
   var splash = qs('#splash-overlay');
+  var splashBtn = qs('#splash-btn');
+
   function dismissSplash() {
-    // Start preclick (audio now unlocked by the gesture)
     if (audio.static.paused) {
       audio.static.play().catch(function() {});
     }
     splash.classList.add('hiding');
-    setTimeout(function() { splash.style.display = 'none'; }, 520);
+    setTimeout(function() { splash.style.display = 'none'; }, 720);
   }
 
-  // If autoplay succeeded, dismiss splash after a short beat
+  // If autoplay succeeded, dismiss splash after a beat so user sees it briefly
   audio.static.play().then(function() {
-    // Audio playing — fade splash quickly so they still know the experience started
-    setTimeout(dismissSplash, 400);
+    setTimeout(dismissSplash, 600);
   }).catch(function() {
-    // Needs gesture — wait for tap
-    splash.addEventListener('click', dismissSplash, { once: true });
-    splash.addEventListener('touchend', dismissSplash, { once: true, passive: true });
+    // iOS/Safari: needs a real gesture — wire up the button
+    splashBtn.addEventListener('click', dismissSplash, { once: true });
+    splashBtn.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      dismissSplash();
+    }, { once: true, passive: false });
   });
 
   // Bind hotspots for scene 1

@@ -3,12 +3,13 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0,0,0,0.88);
+  background: linear-gradient(170deg, #1a0810 0%, #3a1020 40%, #1a0810 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: opacity 0.5s ease;
+  opacity: 1;
+  transition: opacity 0.7s ease;
 }
 #splash-overlay.hiding {
   opacity: 0;
@@ -18,26 +19,48 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 28px;
+  text-align: center;
+  padding: 0 10%;
 }
-#splash-pulse {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: 2px solid rgba(184,145,58,0.6);
-  animation: splashPulse 1.6s ease-in-out infinite;
-}
-@keyframes splashPulse {
-  0%   { transform: scale(0.9); opacity: 0.5; }
-  50%  { transform: scale(1.2); opacity: 1; }
-  100% { transform: scale(0.9); opacity: 0.5; }
-}
-#splash-text {
+#splash-title {
   font-family: var(--font-ur);
-  color: rgba(184,145,58,0.85);
-  font-size: 1.4rem;
-  letter-spacing: 0.05em;
-  user-select: none;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.4;
+  text-shadow: 0 2px 20px rgba(196,84,106,0.6);
+}
+#splash-sub {
+  font-family: var(--font-ur);
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  color: rgba(251,244,236,0.65);
+  line-height: 1.6;
+}
+#splash-btn {
+  margin-top: 8px;
+  padding: 0.7em 2em;
+  background: linear-gradient(135deg, #C4546A, #8B2035);
+  color: var(--ivory);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-ur);
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 22px rgba(180,50,70,0.5);
+  animation: splashBtnPulse 2s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes splashBtnPulse {
+  0%   { box-shadow: 0 4px 22px rgba(180,50,70,0.5); }
+  50%  { box-shadow: 0 4px 32px rgba(196,84,106,0.75); }
+  100% { box-shadow: 0 4px 22px rgba(180,50,70,0.5); }
+}
+#splash-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184,145,58,0.6), transparent);
 }
 
 /* ─── Reset & base ─── */
