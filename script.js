@@ -157,7 +157,7 @@ function applyConfig() {
 
   // Dress swatches
   var swatchContainer = qs('#dress-swatches');
-  CONFIG.DRESS_SWATCHES.forEach(function(s) {
+  if (swatchContainer) CONFIG.DRESS_SWATCHES.forEach(function(s) {
     var item  = document.createElement('div');
     item.className = 'swatch-item';
     item.setAttribute('role', 'listitem');
