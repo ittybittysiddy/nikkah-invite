@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>نکاح مبارک — سدرہ & محمد</title>
+  <meta property="og:title" content="نکاح مبارک — سدرہ & محمد">
+  <meta property="og:description" content="ہفتہ، ۲۳ جنوری ۲۰۲۷ · سہ پہر ۳ بجے">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Stage: 9:16 container -->
+  <main id="stage" role="main" aria-label="Wedding invitation">
+
+    <!-- ───────────── SCENE 1: TV static ───────────── -->
+    <section id="scene-1" class="scene active" aria-label="Old TV with static">
+
+      <div id="tv-wrapper">
+        <!-- TV body image — tap zone A (the whole TV body) -->
+        <div id="tv-frame">
+          <img id="tv-static-img" src="tv-static-a.jpeg" alt="Vintage TV showing static" draggable="false">
+          <!-- CRT scanline overlay -->
+          <div class="crt-lines" aria-hidden="true"></div>
+          <!-- hotspot: TV body (tappable area) -->
+          <button
+            id="hs-tv-body"
+            class="hotspot"
+            aria-label="Tap to fix the TV"
+            style="--hs-left:5%;--hs-top:3%;--hs-w:90%;--hs-h:85%">
+          </button>
+          <!-- hotspot: Knob -->
+          <button
+            id="hs-knob"
+            class="hotspot"
+            aria-label="Twist the knob"
+            style="--hs-left:76%;--hs-top:76%;--hs-w:14%;--hs-h:16%">
+          </button>
+        </div>
+
+        <!-- Tap-me hint -->
+        <p id="tap-hint" class="tap-hint" aria-hidden="true">ٹی وی آن کرنے کیلئے ٹیپ کریں ✦</p>
+      </div>
+
+    </section>
+
+    <!-- ───────────── SCENE 2: TV on ───────────── -->
+    <section id="scene-2" class="scene" aria-label="TV showing nikkah message" aria-hidden="true">
+
+      <div id="tv-on-wrapper">
+        <div id="tv-on-frame">
+          <!-- CRT turn-on curtain (animates from a line to full) -->
+          <div id="crt-reveal" aria-hidden="true"></div>
+          <img id="tv-on-img" src="tv-on-a.jpeg" alt="TV showing نکاح مبارک" draggable="false">
+          <div class="crt-lines" aria-hidden="true"></div>
+
+          <!-- Optional text overlay over TV screen area -->
+          <div id="tv-text-overlay" class="tv-overlay hidden" aria-hidden="true">
+            <span class="tv-text-line">نکاح مبارک</span>
+          </div>
+
+          <!-- Screen click zone to advance -->
+          <button id="hs-screen" class="hotspot" aria-label="Continue"
+            style="--hs-left:5%;--hs-top:3%;--hs-w:90%;--hs-h:88%">
+          </button>
+        </div>
+        <!-- Animated swipe/tap hint -->
+        <div class="scene2-hint" aria-hidden="true">
+          <span class="hint-hand">👆</span>
+          <span class="hint-text">آگے جانے کیلئے ٹیپ کریں</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ───────────── SCENE 3: Garden pan ───────────── -->
+    <section id="scene-3" class="scene" aria-label="Garden nikkah panorama" aria-hidden="true">
+
+      <!-- Full-bleed camera: pans across the nikah photo -->
+      <div id="cam-dolly">
+        <img id="nikah-a-img" class="nikah-frame active-frame" src="nikah-a.jpeg" alt="Nikkah garden scene" draggable="false">
+        <img id="nikah-b-img" class="nikah-frame" src="nikah-b.jpeg" alt="Nikkah garden scene" draggable="false" aria-hidden="true">
+      </div>
+
+      <!-- Dark gradient at bottom for legibility -->
+      <div class="scene3-vignette" aria-hidden="true"></div>
+
+      <!-- Nikkah text — always shown -->
+      <div id="sign-overlay" class="sign-overlay">
+        <p class="sign-title">نکاح مبارک</p>
+        <p class="sign-names" id="s3-names"></p>
+      </div>
+
+      <!-- Skip to card button (shown after pan completes) -->
+      <button id="btn-skip-to-card" class="pill-btn fade-btn hidden" aria-label="View invitation card">
+        دعوت نامہ دیکھیں ✦
+      </button>
+
+    </section>
+
+    <!-- ───────────── SCENE 4: Invitation card ───────────── -->
+    <section id="scene-4" class="scene card-scene" aria-label="Wedding invitation card" aria-hidden="true">
+
+      <div id="card-scroll">
+
+        <div class="card-bg-wrapper">
+          <img class="card-bg-img" src="card-bg.png" alt="" aria-hidden="true" draggable="false">
+          <div class="card-bg-tint" aria-hidden="true"></div>
+        </div>
+
+        <div class="card-content" dir="rtl">
+
+          <!-- Bismillah -->
+          <p class="bismillah reveal-item">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+
+          <!-- Couple names -->
+          <div class="names-block reveal-item">
+            <span class="bride-name" id="card-bride-name">سدرہ</span>
+            <span class="names-waw">و</span>
+            <span class="groom-name" id="card-groom-name">محمد</span>
+          </div>
+
+          <p class="nikkah-label reveal-item">کی نکاح کی تقریب</p>
+
+          <!-- Divider -->
+          <div class="card-divider reveal-item" aria-hidden="true"></div>
+
+          <!-- Parents block -->
+          <div class="parents-block reveal-item">
+            <div class="parent-side">
+              <p class="parent-role">صاحبزادی</p>
+              <p class="parent-names">
+                <span id="card-bride-father">ندیم</span> صاحب
+                <br>و
+                <br><span id="card-bride-mother">عظمیٰ</span> صاحبہ
+              </p>
+            </div>
+            <div class="parent-divider" aria-hidden="true"></div>
+            <div class="parent-side">
+              <p class="parent-role">صاحبزادے</p>
+              <p class="parent-names">
+                <span id="card-groom-father">باقر</span> صاحب
+                <br>و
+                <br><span id="card-groom-mother">جبین</span> صاحبہ
+              </p>
+            </div>
+          </div>
+
+          <div class="card-divider reveal-item" aria-hidden="true"></div>
+
+          <!-- Date & time -->
+          <div class="datetime-block reveal-item">
+            <p class="date-ur" id="card-date-ur">ہفتہ، ۲۳ جنوری ۲۰۲۷</p>
+            <p class="date-en" id="card-date-en">Saturday, 23 January 2027</p>
+            <p class="time-text" id="card-time-text">سہ پہر ۳ بجے  ·  3:00 PM</p>
+          </div>
+
+          <div class="card-divider reveal-item" aria-hidden="true"></div>
+
+          <!-- Venue -->
+          <div class="venue-block reveal-item" id="venue-block">
+            <p class="venue-label">مقام</p>
+            <p class="venue-name" id="card-venue-name">جلد آرہا ہے</p>
+            <a id="card-maps-link" href="#" class="maps-btn hidden" target="_blank" rel="noopener noreferrer" aria-label="Open in Maps">
+              نقشہ دیکھیں ↗
+            </a>
+          </div>
+
+          <!-- Footer -->
+          <p class="card-footer" id="card-footer-text">
+            <span id="card-whatsapp-link" class="hidden"></span>
+            <span class="footer-dua">جزاکم اللہ خیراً</span>
+          </p>
+
+        </div><!-- .card-content -->
+      </div><!-- #card-scroll -->
+
+    </section>
+
+  </main><!-- #stage -->
+
+  <!-- Debug panel (shown with ?debug=1) -->
+  <div id="debug-panel" class="hidden" aria-hidden="true">
+    <div id="debug-label">scene-1</div>
+    <div id="debug-controls">
+      <button onclick="DEBUG.goto(1)">S1</button>
+      <button onclick="DEBUG.goto(2)">S2</button>
+      <button onclick="DEBUG.goto(3)">S3</button>
+      <button onclick="DEBUG.goto(4)">S4</button>
+    </div>
+    <div id="debug-cam">
+      <span>cam X: <strong id="dbg-cam-x">0</strong></span>
+      <button onclick="DEBUG.nudgeCam(-0.05)">◀</button>
+      <button onclick="DEBUG.nudgeCam(0.05)">▶</button>
+    </div>
+    <div id="debug-hs">
+      <label><input type="checkbox" id="dbg-hs-toggle" onchange="DEBUG.toggleHotspots(this.checked)"> Show hotspots</label>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
