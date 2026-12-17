@@ -398,7 +398,7 @@ function applyCam(x, durationMs) {
   // x=0 → show left, x=0.5 → centre, x=1 → show right
   // At scale 1.6 the image is 60% wider than the container;
   // max translateX to reach each edge = 60% / 2 / 1.6 ≈ 18.75% (pre-scale units)
-  var SCALE = 1.6;
+  var SCALE = 1.2;
   var MAX_TX = ((SCALE - 1) / 2 / SCALE) * 100; // ≈ 18.75
   var targetTx = (0.5 - x) * 2 * MAX_TX;        // +18.75 (left) → 0 → -18.75 (right)
 
@@ -532,16 +532,38 @@ function showRsvpConfirm(name, isYes, confirmEl, formEl) {
 /* ─── Init ─── */
 function init() {
   applyConfig();
-
-  // Start immediately — no preloader
   startStaticFlicker();
 
-  // Try to play static sound right away (works on Android/desktop; iOS needs tap)
-  // preclick loops on scene 1 as atmosphere
+  // Preload preclick so it's ready to play the moment the splash is tapped
   audio.static = new Audio(CONFIG.AUDIO.static);
   audio.static.volume = CONFIG.STATIC_VOLUME;
   audio.static.loop = true;
-  audio.static.play().catch(function() { /* iOS: plays after first touch */ });
+
+  // Try autoplay immediately (works on Android / desktop Chrome)
+  audio.static.play().catch(function() {
+    // Blocked (iOS/Safari) — splash handles it
+  });
+
+  // Splash overlay: first tap anywhere unlocks audio and starts preclick
+  var splash = qs('#splash-overlay');
+  function dismissSplash() {
+    // Start preclick (audio now unlocked by the gesture)
+    if (audio.static.paused) {
+      audio.static.play().catch(function() {});
+    }
+    splash.classList.add('hiding');
+    setTimeout(function() { splash.style.display = 'none'; }, 520);
+  }
+
+  // If autoplay succeeded, dismiss splash after a short beat
+  audio.static.play().then(function() {
+    // Audio playing — fade splash quickly so they still know the experience started
+    setTimeout(dismissSplash, 400);
+  }).catch(function() {
+    // Needs gesture — wait for tap
+    splash.addEventListener('click', dismissSplash, { once: true });
+    splash.addEventListener('touchend', dismissSplash, { once: true, passive: true });
+  });
 
   // Bind hotspots for scene 1
   qs('#hs-tv-body').addEventListener('click', function() {
@@ -560,13 +582,6 @@ function init() {
   qs('#btn-skip-to-card').addEventListener('click', function() {
     goToScene(4);
   });
-
-  // iOS audio unlock on first touch
-  document.addEventListener('touchstart', function() {
-    if (audio.static && audio.static.paused && state.currentScene === 1) {
-      audio.static.play().catch(function() {});
-    }
-  }, { once: true, passive: true });
 }
 
 document.addEventListener('DOMContentLoaded', init);
