@@ -123,20 +123,22 @@ body.debug-mode .hotspot {
 
 .tap-hint {
   position: absolute;
-  bottom: 5%;
+  bottom: 6%;
   left: 50%;
   transform: translateX(-50%);
   color: var(--ivory);
   font-family: var(--font-ur);
-  font-size: clamp(0.9rem, 3vw, 1.1rem);
-  opacity: 0.9;
+  font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+  font-weight: 600;
+  opacity: 0.95;
   animation: pulse-hint 1.8s ease-in-out infinite;
   pointer-events: none;
   white-space: nowrap;
   z-index: 5;
-  background: rgba(0,0,0,0.55);
+  background: linear-gradient(135deg, #C4546A, #8B2035);
   border-radius: 100px;
-  padding: 0.4em 1.1em;
+  padding: 0.5em 1.4em;
+  box-shadow: 0 4px 18px rgba(140,32,53,0.5);
 }
 @keyframes pulse-hint {
   0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
@@ -194,12 +196,14 @@ body.debug-mode .hotspot {
 }
 .hint-text {
   font-family: var(--font-ur);
-  font-size: clamp(0.85rem, 3.5vw, 1rem);
+  font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+  font-weight: 600;
   color: var(--ivory);
   white-space: nowrap;
-  background: rgba(0,0,0,0.55);
+  background: linear-gradient(135deg, #C4546A, #8B2035);
   border-radius: 100px;
-  padding: 0.4em 1.1em;
+  padding: 0.5em 1.4em;
+  box-shadow: 0 4px 18px rgba(140,32,53,0.5);
 }
 @keyframes fadein-hint {
   from { opacity: 0; transform: translateX(-50%) translateY(6px); }
