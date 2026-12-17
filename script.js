@@ -257,15 +257,21 @@ function pauseAudio(which) {
 }
 
 /* ─── Static frame flickering ─── */
-var staticSrcs = ['tv-static-a.jpeg', 'tv-static-b.jpeg'];
-var tvOnSrcs   = ['tv-on-a.jpeg', 'tv-on-b.jpeg'];
-var staticIdx  = 0;
-var tvOnIdx    = 0;
+var staticIdx = 0;
+var tvOnIdx   = 0;
 
 function startStaticFlicker() {
   state.staticFlickerTimer = setInterval(function() {
-    staticIdx = 1 - staticIdx;
-    qs('#tv-static-img').src = staticSrcs[staticIdx];
+    var a = qs('#tv-static-a'), b = qs('#tv-static-b');
+    if (staticIdx === 0) {
+      a.classList.remove('active-static');
+      b.classList.add('active-static');
+      staticIdx = 1;
+    } else {
+      b.classList.remove('active-static');
+      a.classList.add('active-static');
+      staticIdx = 0;
+    }
   }, CONFIG.STATIC_INTERVAL);
 }
 function stopStaticFlicker() {
@@ -275,7 +281,7 @@ function stopStaticFlicker() {
 function startTvOnFlicker() {
   state.tvOnFlickerTimer = setInterval(function() {
     tvOnIdx = 1 - tvOnIdx;
-    qs('#tv-on-img').src = tvOnSrcs[tvOnIdx];
+    qs('#tv-on-img').src = tvOnIdx === 0 ? 'tv-on-a.jpeg' : 'tv-on-b.jpeg';
   }, CONFIG.TV_ON_INTERVAL);
 }
 function stopTvOnFlicker() {
