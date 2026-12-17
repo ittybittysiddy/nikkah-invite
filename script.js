@@ -223,11 +223,6 @@ function initAudio() {
   audio.click = new Audio(CONFIG.AUDIO.click);
   audio.click.volume = CONFIG.CLICK_VOLUME;
 
-  // Resume static if it was blocked before
-  if (audio.static && audio.static.paused) {
-    audio.static.play().catch(function() {});
-  }
-
   if (!audio.music) {
     audio.music = new Audio(CONFIG.AUDIO.music);
     audio.music.volume = CONFIG.MUSIC_VOLUME;
@@ -320,9 +315,18 @@ function goToScene(n) {
 /* ─── Scene 1 → 2 transition ─── */
 function onTapTV() {
   initAudio();
-  // Stop static sound and flicker, play click
-  if (audio.static) { audio.static.pause(); audio.static.currentTime = 0; }
+  // Stop static: resolve any pending play() promise first, then pause
   stopStaticFlicker();
+  var s = audio.static;
+  if (s) {
+    var stopStatic = function() { s.pause(); s.currentTime = 0; };
+    var pending = s.play();
+    if (pending && typeof pending.then === 'function') {
+      pending.then(stopStatic).catch(stopStatic);
+    } else {
+      stopStatic();
+    }
+  }
   playAudio('click');
 
   setTimeout(function() {
